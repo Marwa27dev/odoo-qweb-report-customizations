@@ -1,0 +1,509 @@
+<t t-name="studio_report_document">
+    <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+
+            <div class="page">
+
+                <!-- HEADER -->
+                <div style="display:flex; margin-bottom:20px;">
+
+    <!-- SOCIETE (GAUCHE) -->
+    <div style="width:50%;">
+        <t t-if="o.company_id.logo">
+            <img t-att-src="image_data_uri(o.company_id.logo)" style="max-height:80px;"/>
+        </t>
+        <br/>
+           <br/>
+            <br/>
+        <div style="font-size:12px;">
+            <div t-field="o.company_id.street"/>
+            <div>
+                <span t-field="o.company_id.zip"/> -
+                <span t-field="o.company_id.city"/>
+            </div>
+            <div><strong>Tél :</strong> <span t-field="o.company_id.phone"/></div>
+            <div><strong>Email :</strong> achats@jamainbaco.com</div>
+            <div><strong>ICE :</strong> <span t-field="o.company_id.vat"/></div>
+        </div>
+    </div>
+
+    <!-- FOURNISSEUR (FORCÉ À DROITE) -->
+    <div style="width:40%; border:1px solid black; padding:10px; font-size:12px; margin-left:auto;">
+        <div><strong>Fournisseur :</strong></div>
+         <span t-field="o.partner_id.ref"/><br/>
+        <strong><span t-field="o.partner_id.name"/></strong><br/>
+
+       
+
+        <span t-field="o.partner_id.street"/><br/>
+        <span t-field="o.partner_id.city"/><br/>
+        <span t-field="o.partner_id.country_id.name"/><br/>
+
+        <br/>
+        ICE : <span t-field="o.partner_id.vat"/>
+
+    </div>
+
+</div>
+
+                <!-- INFOS COMMANDE REDUIT -->
+               <table style="width:100%; border:1px solid black; font-size:12px; margin-bottom:10px; table-layout:fixed;">
+    
+    <tr style="background:#eee;">
+        <td style="border:1px solid black; width:20%; padding:6px;"><strong>N° de pièce</strong></td>
+        <td style="border:1px solid black; width:30%; padding:6px;"><strong>Référence</strong></td>
+        <td style="border:1px solid black; width:50%; padding:6px;"><strong>Date</strong></td>
+    </tr>
+
+    <tr>
+        <td style="border:1px solid black; padding:6px;">
+            <span t-field="o.name"/>
+        </td>
+        <td style="border:1px solid black; padding:6px;">
+            <span t-field="o.partner_ref"/>
+        </td>
+        <td style="border:1px solid black; padding:6px;">
+            <span t-field="o.date_order" t-options="{'format': 'dd/MM/yyyy'}"/>
+        </td>
+    </tr>
+
+</table>
+<br/>
+                <!-- TITRE -->
+                <h3 style="text-align:center; margin-bottom:15px;">BON DE COMMANDE</h3>
+                <style>
+                table, tr, td, th {
+                    border-bottom: none !important;
+                }
+                </style>
+<br/>
+
+<table style="width:100%; border-collapse:collapse; font-size:12px; border:none !important; border-top:none !important; border-bottom:none !important;">
+
+    <thead>
+     <tr style="background:#eee;">
+        <th style="padding:6px; text-align:center; border-right:1px solid ;color:black; border-top:none !important;">ARTICLE</th>
+        <th style="padding:6px; text-align:center; border-right:1px solid ;color:black; border-top:none !important;">DÉSIGNATION</th>
+        <th style="padding:6px; text-align:center; border-right:1px solid ;color:black; border-top:none  !important;">QTÉ</th>
+        <th style="padding:6px; text-align:center; border-right:1px solid ;color:black; border-top:none !important;">PRIX UNITAIRE</th>
+        <th style="padding:6px; text-align:center; border-top:none  !important;">MONTANT HT</th>
+    </tr>
+</thead>
+
+  <tbody>
+    <t t-foreach="o.order_line" t-as="line">
+
+        <!-- 🔹 CAS 1 : LIGNE PRODUIT -->
+        <t t-if="not line.display_type">
+            <tr style="border:none solid ;color:black; !important;">
+                
+                <td style="padding:6px; border-right:1px solid ;color:black;">
+                    <span t-field="line.product_id.default_code"/>
+                </td>
+               <td style="padding:6px; border-right:1px solid ;color:black;">
+
+    <!-- NOM PRODUIT -->
+    <div>
+        <span t-field="line.product_id.name"/>
+    </div>
+
+    <!-- DESCRIPTION PROPRE -->
+    <t t-if="line.name">
+        
+        <!-- Nettoyage -->
+        <t t-set="desc" t-value="line.name.split(']')[-1].strip()"/>
+
+        <!-- Supprimer le nom du produit -->
+        <t t-set="desc_clean" t-value="desc.replace(line.product_id.name, '').strip()"/>
+
+        <!-- Afficher seulement si reste du texte -->
+        <t t-if="desc_clean">
+            <div style="font-size:11px;solid ;color:black;  margin-top:2px;">
+                <t t-esc="desc_clean"/>
+            </div>
+        </t>
+
+    </t>
+
+</td>
+                <td style="padding:6px; text-align:right; text-align:center; border-right:1px solid ;color:black;">
+                    <span t-field="line.product_qty"/>
+                </td>
+
+                <td style="padding:6px; text-align:right; border-right:1px solid ;color:black;">
+                    <span t-field="line.price_unit"/>
+                </td>
+
+                <td style="padding:6px;  text-align:right; solid ;color:black;">
+                    <span t-field="line.price_subtotal"/>
+                </td>
+
+            </tr>
+        </t>
+
+        <!-- 🔹 CAS 2 : NOTE / DESCRIPTION -->
+        <t t-if="line.display_type">
+            <tr>
+                <td colspan="5" style="padding:6px; font-style:italic; color:black; padding-left:20px;">
+                    <span t-field="line.name"/>
+                </td>
+            </tr>
+        </t>
+
+    </t>
+</tbody>
+
+</table>
+
+<div style="width:100%; margin-top:20px; overflow:hidden;">
+
+    <!-- TABLE TVA -->
+    <div style="width:45%; float:left;">
+
+        <table style="width:100%; border-collapse:collapse;font-size:12px;">
+         <thead>
+            <tr style="background:#eee;">
+
+                <th style="border:1px solid ;color:black;padding:6px;text-align:center;">
+                    TVA
+                </th>
+
+                <th style="border:1px solid;color:black;padding:6px;text-align:center;">
+                    Base
+                </th>
+
+                <th style="border:1px solid ;color:black;padding:6px;text-align:center;">
+                    Taux
+                </th>
+
+                <th style="border:1px solid ;color:black;padding:6px;text-align:center;">
+                    Montant TVA
+                </th>
+
+            </tr>
+     </thead>
+
+    <tbody>
+       
+
+     <!-- VARIABLES TVA -->
+<t t-set="base_7" t-value="0"/>
+<t t-set="tax_7" t-value="0"/>
+
+<t t-set="base_10" t-value="0"/>
+<t t-set="tax_10" t-value="0"/>
+
+<t t-set="base_12" t-value="0"/>
+<t t-set="tax_12" t-value="0"/>
+
+<t t-set="base_14" t-value="0"/>
+<t t-set="tax_14" t-value="0"/>
+
+<t t-set="base_18" t-value="0"/>
+<t t-set="tax_18" t-value="0"/>
+
+<t t-set="base_20" t-value="0"/>
+<t t-set="tax_20" t-value="0"/>
+
+<!-- CALCUL TVA -->
+<t t-foreach="o.order_line" t-as="line">
+
+    <t t-if="line.tax_ids and not line.display_type">
+
+        <!-- TVA 7 -->
+        <t t-if="line.tax_ids[0].amount == 7">
+
+            <t t-set="base_7" t-value="base_7 + line.price_subtotal"/>
+
+            <t t-set="tax_7" t-value="tax_7 + (line.price_total - line.price_subtotal)"/>
+
+        </t>
+
+        <!-- TVA 10 -->
+        <t t-if="line.tax_ids[0].amount == 10">
+
+            <t t-set="base_10" t-value="base_10 + line.price_subtotal"/>
+
+            <t t-set="tax_10" t-value="tax_10 + (line.price_total - line.price_subtotal)"/>
+
+        </t>
+
+        <!-- TVA 12 -->
+        <t t-if="line.tax_ids[0].amount == 12">
+
+            <t t-set="base_12" t-value="base_12 + line.price_subtotal"/>
+
+            <t t-set="tax_12" t-value="tax_12 + (line.price_total - line.price_subtotal)"/>
+
+        </t>
+
+        <!-- TVA 14 -->
+        <t t-if="line.tax_ids[0].amount == 14">
+
+            <t t-set="base_14" t-value="base_14 + line.price_subtotal"/>
+
+            <t t-set="tax_14" t-value="tax_14 + (line.price_total - line.price_subtotal)"/>
+
+        </t>
+
+        <!-- TVA 18 -->
+        <t t-if="line.tax_ids[0].amount == 18">
+
+            <t t-set="base_18" t-value="base_18 + line.price_subtotal"/>
+
+            <t t-set="tax_18" t-value="tax_18 + (line.price_total - line.price_subtotal)"/>
+
+        </t>
+
+        <!-- TVA 20 -->
+        <t t-if="line.tax_ids[0].amount == 20">
+
+            <t t-set="base_20" t-value="base_20 + line.price_subtotal"/>
+
+            <t t-set="tax_20" t-value="tax_20 + (line.price_total - line.price_subtotal)"/>
+
+        </t>
+
+    </t>
+
+</t>
+
+<!-- TVA 7 -->
+<t t-if="base_7 &gt; 0">
+
+    <tr>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            7%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(base_7).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            7%
+        </td>
+
+        <td style="border:1px  solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(tax_7).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+    </tr>
+
+</t>
+
+<!-- TVA 10 -->
+<t t-if="base_10 &gt; 0">
+
+    <tr>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            10%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(base_10).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            10%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(tax_10).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+    </tr>
+
+</t>
+
+<!-- TVA 12 -->
+<t t-if="base_12 &gt; 0">
+
+    <tr>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            12%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(base_12).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+        <td style="border:1px  solid; color:black;padding:6px;text-align:center;">
+            12%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(tax_12).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+    </tr>
+
+</t>
+
+<!-- TVA 14 -->
+<t t-if="base_14 &gt; 0">
+
+    <tr>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            14%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(base_14).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            14%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(tax_14).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+    </tr>
+
+</t>
+
+<!-- TVA 18 -->
+<t t-if="base_18 &gt; 0">
+
+    <tr>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            18%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(base_18).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            18%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(tax_18).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+    </tr>
+
+</t>
+
+<!-- TVA 20 -->
+<t t-if="base_20 &gt; 0">
+
+    <tr>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            20%
+        </td>
+
+        <td style="border:1px solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(base_20).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+        <td style="border:1px  solid; color:black;padding:6px;text-align:center;">
+            20%
+        </td>
+
+        <td style="border:1px  solid; color:black;padding:6px;text-align:center;">
+            <span t-esc="'{:,.2f}'.format(tax_20).replace(',', ' ').replace('.', ',')"/> DH
+        </td>
+
+    </tr>
+
+</t>
+
+    <!-- MONTANT TVA -->
+   <!-- <td style="border:1px solid;color:black;padding:6px;text-align:center;">
+
+        <span t-field="o.amount_tax"/>
+
+    </td>-->
+
+</tbody>
+
+        </table>
+
+    </div>
+
+    <!-- TABLE TOTAL -->
+    <div style="width:36.5%; float:right;">
+
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+         <tbody>
+            <tr>
+
+                <td style="border:1px solid ;color:black;padding:6px;">
+                    Montant HT
+                </td>
+
+                <td style="border:1px solid ;color:black;padding:6px;text-align:right;">
+                    <span t-field="o.amount_untaxed"/>
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td style="border:1px solid ;color:black;padding:6px;">
+                    Montant TVA
+                </td>
+
+                <td style="border:1px solid ;color:black;padding:6px;text-align:right;">
+                    <span t-field="o.amount_tax"/>
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td style="border:1px solid ;color:black;padding:6px;">
+                    <strong>Montant TTC</strong>
+                </td>
+
+                <td style="border:1px solid ;color:black;padding:6px;text-align:right;">
+                    <strong>
+                        <span t-field="o.amount_total"/>
+                    </strong>
+                </td>
+
+            </tr>
+</tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<div style="clear:both;"/>
+                </div>
+                <!-- ÉCHÉANCE -->
+                <div style="width:100%; margin-top:40px; font-size:13px;">
+
+                <!-- GAUCHE -->
+                <div style="width:50%; float:left;">
+                    <strong>Signature et Cachet</strong>
+                </div>
+            
+                <!-- DROITE -->
+                <div style="width:50%; float:right; text-align:right;">
+                    <strong>
+                        Echéance :
+                        <span t-field="o.partner_id.property_supplier_payment_term_id"/>
+                    </strong>
+                </div>
+            
+            </div>
+            
+          <div style="clear:both;"/>
+
+            
+
+        </t>
+    </t>
+</t>

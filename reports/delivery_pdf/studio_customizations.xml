@@ -1,0 +1,61 @@
+<data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/div/h2" position="replace" meta-style="margin-top: 15px;">
+      <h2 style="margin-top: 15px; width:500px;">
+        <span data-oe-demo="Logo de la société" t-field="o.company_id.logo" t-options-widget="'image'" t-options-qweb_img_raw_data="1"/>
+      </h2>
+      <h2 style="margin-top: 15px;">
+        <span t-out="o.picking_type_id._get_code_report_name()"/>
+        <span t-field="o.name">WH/OUT/0001</span>
+        <t t-if="total_pages &gt; 1">
+          <span style="font-size: 14px; color: #666; margin-left: 10px;">
+                                (Page <t t-out="current_page + 1"/> sur <t t-out="total_pages"/>)</span>
+        </t>
+      </h2>
+      <p>
+        <t t-if="total_pages &gt; 1"/>
+      </p>
+    </xpath>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/div/t[2]" position="replace" meta-t-if="current_page == total_pages - 1"/>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/div/div[@id='informations']/table/tbody/tr/td[2]/table/tbody/tr[5]/td" position="replace" meta-style="font-weight: bold; padding: 8px 10px; color: #495057;">
+      <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Contremaitre:</td>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']//span[@t-field='o.sudo().sale_id.client_order_ref']" position="replace" meta-t-field="o.sudo().sale_id.client_order_ref">
+      <span data-oe-demo="Contremaitre / Insp." t-field="o.x_studio_sites.x_studio_contremaitre"/>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/div/div[@id='informations']/table/tbody/tr/td[2]/table/tbody/tr[6]/td" position="replace" meta-style="font-weight: bold; padding: 8px 10px; color: #495057;">
+      <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Transporteur:</td>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/div/div[@id='informations']/table/tbody/tr/td[2]/table/tbody/tr[6]/td[2]" position="inside" meta-style="padding: 8px 10px;">
+      <span data-oe-demo="Secteur" t-field="o.x_studio_secteur"/>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/div/div[@id='informations']/table/tbody/tr/td[2]/table/tbody/tr[7]/td[2]" position="inside" meta-style="padding: 8px 10px;">
+      <span data-oe-demo="Référence client" t-field="o.sale_id.client_order_ref"/>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/div/t/div/table[@name='stock_backorder_table']/thead/tr/th[2]" position="inside" meta-style="border: 1px solid #d1d1d1; padding: 10px 12px; font-weight: bold; color: #495057;">
+      <br/>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/div/t/div/table[@name='stock_backorder_table']/tbody/tr/td[2]" position="inside" meta-style="border: 1px solid #d1d1d1; padding: 8px 10px;">
+      <br/>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='stock.report_delivery_document_copy_2_copy_1']//t[@t-call='web.html_container']//t[@t-call='web.external_layout']/t[6]/t/div" position="inside" meta-style="page-break-after: always;">
+      <br/>
+    </xpath>
+  </data>
+</data>

@@ -1,0 +1,427 @@
+<t t-name="stock.report_delivery_document_copy_2_copy_1">
+    <t t-call="web.html_container">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o._get_report_lang())"/>
+            <t t-set="partner" t-value="o.partner_id or (o.move_ids and o.move_ids[0].partner_id) or False"/>
+            
+            <!-- Variables pour la pagination -->
+            <t t-set="items_per_page" t-value="15"/>
+            
+            <!-- Calcul du nombre total d'items -->
+            <t t-set="total_items" t-value="len(o.move_ids.filtered(lambda x: x.product_uom_qty)) if o.state != 'done' else len(o.move_line_ids)"/>
+            <t t-set="total_pages" t-value="((total_items - 1) // items_per_page) + 1 if total_items &gt; 0 else 1"/>
+
+            <!-- Boucle sur toutes les pages -->
+            <t t-foreach="range(total_pages)" t-as="current_page">
+                <div class="page">
+                    <!-- 
+                    LE LOGO DE LA SOCIÉTÉ EST INCLUS ICI PAR :
+                    <t t-call="web.external_layout">
+                    Celui-ci affiche automatiquement le logo configuré dans
+                    Paramètres > Société & Compagnies > Votre société > Logo
+                    -->
+                    
+                    <h2 style="margin-top: 15px;">
+                        <span t-out="o.picking_type_id._get_code_report_name()"/>
+                        <span t-field="o.name">WH/OUT/0001</span>
+                        <t t-if="total_pages &gt; 1">
+                            <span style="font-size: 14px; color: #666; margin-left: 10px;">
+                                (Page <t t-out="current_page + 1"/> sur <t t-out="total_pages"/>)
+                            </span>
+                        </t>
+                    </h2>
+                    
+                    <!-- BLOC D'INFORMATIONS DE LA SOCIÉTÉ SUR CHAQUE PAGE -->
+                    <div id="informations" class="report-wrapping-flexbox clearfix row mb-4">
+                        <table style="width: 100%; border-collapse: collapse; border: 1px solid #d1d1d1;">
+                            <tbody>
+                                <tr>
+                                    <td style="border: 1px solid #d1d1d1; padding: 15px 20px; width: 50%; vertical-align: top; background-color: #f8f9fa;">
+                                        <table style="width: 100%;">
+                                            <tbody>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Société:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span t-field="o.company_id"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Adresse:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span t-field="o.company_id.street"/>
+                                                        <t t-if="o.company_id.street2">- <span t-field="o.company_id.street2"/></t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Ville:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span t-field="o.company_id.zip"/> - <span t-field="o.company_id.city"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Téléphone:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span t-field="o.company_id.phone"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                    <td style="border: 1px solid #d1d1d1; padding: 15px 20px; width: 50%; vertical-align: top; background-color: #f1f3f5;">
+                                        <table style="width: 100%;">
+                                            <tbody>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Référence:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span style="font-weight: bolder;" t-field="o.origin"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Client:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span t-field="o.partner_id"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Chantier:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span t-field="o.x_studio_sites"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Adresse:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span t-field="o.partner_id.street"/>
+                                                        <t t-if="o.partner_id.street2">
+                                                            <br/><span t-field="o.partner_id.street2"/>
+                                                        </t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Commande:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <span t-field="o.sudo().sale_id.client_order_ref"/>
+                                                    </td>
+                                                </tr>
+                                                 <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Commande:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <!--<span t-field="o.sudo().sale_id.client_order_ref"/>-->
+                                                    </td>
+                                                </tr>
+                                                 <tr>
+                                                    <td style="font-weight: bold; padding: 8px 10px; color: #495057;">Référence client:</td>
+                                                    <td style="padding: 8px 10px;">
+                                                        <!--<span t-field="o.sudo().sale_id.client_order_ref"/>-->
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #d1d1d1; padding: 12px 20px; font-weight: bold; background-color: #e9ecef;" colspan="2">
+                                        <!-- DATE EFFECTIVE si livraison validée, sinon date planifiée -->
+                                        <t t-if="o.state == 'done' and o.date_done">
+                                            Date effective: <span t-field="o.date_done"/>
+                                        </t>
+                                        <t t-else="">
+                                            Date planifiée: <span t-field="o.scheduled_date"/>
+                                        </t>
+                                        <t t-if="o.sudo().sale_id.incoterm">
+                                            | Incoterm: 
+                                            <t t-if="o.sudo().sale_id.incoterm_location">
+                                                <span t-out="'%s %s' % (o.sudo().sale_id.incoterm.code, o.sudo().sale_id.incoterm_location)"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span t-field="o.sudo().sale_id.incoterm.display_name"/>
+                                            </t>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- TABLEAU DES PRODUITS (15 par page) -->
+                    <table class="table table-sm" name="stock_move_table" style="border-collapse: collapse; width: 100%; border: 1px solid rgb(209, 209, 209); margin-top: 20px;">
+                        <thead>
+                            <tr style="background-color: #e9ecef;">
+                                <th style="border: 1px solid #d1d1d1; padding: 10px 12px; font-weight: bold; color: #495057;">Référence</th>
+                                <th style="border: 1px solid #d1d1d1; padding: 10px 12px; font-weight: bold; color: #495057;">Description</th>
+                                <th style="border: 1px solid #d1d1d1; padding: 10px 12px; font-weight: bold; color: #495057; text-align: right;">
+                                    <t t-if="o.state == 'done'">Quantité livrée</t>
+                                    <t t-elif="o.state == 'cancel'">Quantité annulée</t>
+                                    <t t-else="">Quantité commandée</t>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Afficher les items pour la page courante -->
+                            <t t-set="start_idx" t-value="current_page * items_per_page"/>
+                            <t t-set="end_idx" t-value="min(start_idx + items_per_page, total_items)"/>
+                            
+                            <t t-if="o.state != 'done'">
+                                <!-- Pour les statuts non "done" -->
+                                <t t-set="filtered_moves" t-value="o.move_ids.filtered(lambda x: x.product_uom_qty)"/>
+                                <t t-foreach="range(start_idx, end_idx)" t-as="idx">
+                                    <t t-if="idx &lt; len(filtered_moves)">
+                                        <t t-set="move" t-value="filtered_moves[idx]"/>
+                                        <tr style="background-color: #f8f9fa;">
+                                            <td style="border: 1px solid #d1d1d1; padding: 8px 10px;">
+                                                <span t-field="move.product_id.default_code"/>
+                                            </td>
+                                            <td style="border: 1px solid #d1d1d1; padding: 8px 10px;">
+                                                <span t-field="move.product_id.name"/>
+                                                <t t-if="move.move_line_ids and move.move_line_ids[0].quant_id">
+                                                    <div style="margin-top: 4px; font-size: 0.9em; color: #666;">
+                                                        <strong>Enlever parmi:</strong>
+                                                        <span t-field="move.move_line_ids[0].quant_id.display_name"/>
+                                                    </div>
+                                                </t>
+                                                <t t-if="move.description_picking and move.description_picking != move.product_id.name and move.description_picking != move.product_id.display_name">
+                                                    <br/><span t-out="move.description_picking"/>
+                                                </t>
+                                                <t t-if="move.lot_ids and move.lot_ids.mapped('name')">
+                                                    <div style="margin-top: 4px; font-size: 0.9em; color: #666;">
+                                                        <strong>Lot/numéro de série:</strong>
+                                                        <t t-set="serial_numbers" t-value="move.lot_ids.mapped('name')"/>
+                                                        <t t-if="serial_numbers">
+                                                            <span t-out="', '.join(serial_numbers)"/>
+                                                        </t>
+                                                    </div>
+                                                </t>
+                                            </td>
+                                            <td style="border: 1px solid #d1d1d1; padding: 8px 10px; text-align: right;">
+                                                <t t-if="o.state == 'cancel' and move.quantity_done">
+                                                    <span t-field="move.quantity_done"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-field="move.product_uom_qty"/>
+                                                </t>
+                                                <span t-field="move.product_uom" groups="uom.group_uom"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </t>
+                            
+                            <t t-elif="o.state == 'done'">
+                                <!-- Pour le statut "done" -->
+                                <t t-if="o.packages_count">
+                                    <!-- Avec colis - logique simplifiée pour pagination -->
+                                    <t t-set="all_move_lines" t-value="[]"/>
+                                    <t t-foreach="o.package_history_ids.filtered(lambda ph: not ph.parent_dest_id).package_id" t-as="package">
+                                        <t t-set="package_move_lines" t-value="o.move_line_ids.filtered(lambda l: l.result_package_id == package or l.package_history_id.outermost_dest_id == package).sorted('product_id')"/>
+                                        <t t-set="all_move_lines" t-value="all_move_lines + list(package_move_lines)"/>
+                                        
+                                        <t t-foreach="range(start_idx, end_idx)" t-as="idx">
+                                            <t t-if="idx &lt; len(all_move_lines)">
+                                                <t t-set="move_line" t-value="all_move_lines[idx]"/>
+                                                <tr style="background-color: #f8f9fa;">
+                                                    <td style="border: 1px solid #d1d1d1; padding: 8px 10px;">
+                                                        <span t-field="move_line.product_id.default_code"/>
+                                                    </td>
+                                                    <td style="border: 1px solid #d1d1d1; padding: 8px 10px;">
+                                                        <span t-field="move_line.product_id.name"/>
+                                                        <t t-if="move_line.quant_id">
+                                                            <div style="margin-top: 4px; font-size: 0.9em; color: #666;">
+                                                                <strong>Enlever parmi:</strong>
+                                                                <span t-field="move_line.quant_id.display_name"/>
+                                                            </div>
+                                                        </t>
+                                                        <t t-if="(move_line.lot_id and move_line.lot_id.name) or (move_line.move_id and move_line.move_id.lot_ids and move_line.move_id.lot_ids.mapped('name'))">
+                                                            <div style="margin-top: 4px; font-size: 0.9em; color: #666;">
+                                                                <strong>Lot/numéro de série:</strong>
+                                                                <t t-if="move_line.lot_id and move_line.lot_id.name">
+                                                                    <span t-field="move_line.lot_id.name"/>
+                                                                </t>
+                                                                <t t-elif="move_line.move_id and move_line.move_id.lot_ids">
+                                                                    <t t-set="move_line_serial_numbers" t-value="move_line.move_id.lot_ids.mapped('name')"/>
+                                                                    <t t-if="move_line_serial_numbers">
+                                                                        <span t-out="', '.join(move_line_serial_numbers)"/>
+                                                                    </t>
+                                                                </t>
+                                                            </div>
+                                                        </t>
+                                                    </td>
+                                                    <td style="border: 1px solid #d1d1d1; padding: 8px 10px; text-align: right;">
+                                                        <span t-field="move_line.qty_done"/>
+                                                        <span t-field="move_line.product_uom_id"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <!-- Sans colis -->
+                                    <t t-foreach="range(start_idx, end_idx)" t-as="idx">
+                                        <t t-if="idx &lt; len(o.move_line_ids)">
+                                            <t t-set="move_line" t-value="o.move_line_ids[idx]"/>
+                                            <tr style="background-color: #f8f9fa;">
+                                                <td style="border: 1px solid #d1d1d1; padding: 8px 10px;">
+                                                    <span t-field="move_line.product_id.default_code"/>
+                                                </td>
+                                                <td style="border: 1px solid #d1d1d1; padding: 8px 10px;">
+                                                    <span t-field="move_line.product_id.name"/>
+                                                    <t t-if="move_line.quant_id">
+                                                        <div style="margin-top: 4px; font-size: 0.9em; color: #666;">
+                                                            <strong>Enlever parmi:</strong>
+                                                            <span t-field="move_line.quant_id.display_name"/>
+                                                        </div>
+                                                    </t>
+                                                    <t t-if="(move_line.lot_id and move_line.lot_id.name) or (move_line.move_id and move_line.move_id.lot_ids and move_line.move_id.lot_ids.mapped('name'))">
+                                                        <div style="margin-top: 4px; font-size: 0.9em; color: #666;">
+                                                            <strong>Lot/numéro de série:</strong>
+                                                                <t t-if="move_line.lot_id and move_line.lot_id.name">
+                                                                    <span t-field="move_line.lot_id.name"/>
+                                                                </t>
+                                                                <t t-elif="move_line.move_id and move_line.move_id.lot_ids">
+                                                                    <t t-set="move_line_serial_numbers" t-value="move_line.move_id.lot_ids.mapped('name')"/>
+                                                                    <t t-if="move_line_serial_numbers">
+                                                                        <span t-out="', '.join(move_line_serial_numbers)"/>
+                                                                    </t>
+                                                                </t>
+                                                        </div>
+                                                    </t>
+                                                </td>
+                                                <td style="border: 1px solid #d1d1d1; padding: 8px 10px; text-align: right;">
+                                                    <span t-field="move_line.qty_done"/>
+                                                    <span t-field="move_line.product_uom_id"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </t>
+                            </t>
+                            
+                            <!-- Si pas d'items sur cette page -->
+                            <t t-if="start_idx &gt;= total_items">
+                                <tr>
+                                    <td colspan="3" style="text-align: center; padding: 20px;">
+                                        Aucun produit à afficher sur cette page
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <!-- TABLEAU DES BACKORDERS (uniquement sur la dernière page) -->
+                    <t t-if="o.backorder_ids and current_page == total_pages - 1">
+                        <t t-set="backorders" t-value="o.backorder_ids"/>
+                        <div style="margin-top: 20px;">
+                            <p style="font-weight: bold; color: #495057; margin-bottom: 10px;">
+                                <span>Quantités restantes non encore livrées :</span>
+                            </p>
+                            <table class="table table-sm" name="stock_backorder_table" style="border-collapse: collapse; width: 100%; border: 1px solid #d1d1d1;">
+                                <thead>
+                                    <tr style="background-color: #e9ecef;">
+                                        <th style="border: 1px solid #d1d1d1; padding: 10px 12px; font-weight: bold; color: #495057;">Produit</th>
+                                        <th style="border: 1px solid #d1d1d1; padding: 10px 12px; font-weight: bold; color: #495057;"/>
+                                        <th style="border: 1px solid #d1d1d1; padding: 10px 12px; font-weight: bold; color: #495057; text-align: right;">Quantité</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="backorders.mapped('move_ids').filtered(lambda x: x.product_uom_qty)" t-as="bo_line" style="background-color: #f8f9fa;">
+                                        <td style="border: 1px solid #d1d1d1; padding: 8px 10px;">
+                                            <span t-field="bo_line.product_id"/>
+                                            <p t-if="bo_line.description_picking and bo_line.description_picking != bo_line.product_id.name and bo_line.description_picking != bo_line.product_id.display_name">
+                                                <span t-out="bo_line.description_picking" t-options="{'widget': 'text'}"/>
+                                            </p>
+                                            <t t-if="bo_line.lot_ids and bo_line.lot_ids.mapped('name')">
+                                                <div style="margin-top: 4px; font-size: 0.9em; color: #666;">
+                                                    <strong>Lot/numéro de série:</strong>
+                                                    <t t-set="bo_serial_numbers" t-value="bo_line.lot_ids.mapped('name')"/>
+                                                    <t t-if="bo_serial_numbers">
+                                                        <span t-out="', '.join(bo_serial_numbers)"/>
+                                                    </t>
+                                                </div>
+                                            </t>
+                                        </td>
+                                        <td style="border: 1px solid #d1d1d1; padding: 8px 10px;"/>
+                                        <td style="border: 1px solid #d1d1d1; padding: 8px 10px; text-align: right;">
+                                            <span t-out="bo_line.product_uom_qty"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <!-- SIGNATURE PRINCIPALE (uniquement sur la dernière page) -->
+                    <t t-if="current_page == total_pages - 1">
+                        <t t-if="not o.signature">
+                            <div class="oe_structure">
+                                <span class="h2-fs"/>
+                                <span class="h2-fs"/>
+                            </div>
+                        </t>
+                        <t t-elif="o.signature">
+                            <div class="mt32 ml64 mr4" name="signature">
+                                <div class="offset-8">
+                                    <strong>Signature</strong>
+                                </div>
+                                <div class="offset-8">
+                                    <img t-att-src="image_data_uri(o.signature)" style="max-height: 4cm; max-width: 8cm;"/>
+                                </div>
+                                <div t-if="o.partner_id.name" class="offset-8 text-center">
+                                    <p t-field="o.partner_id.name">John Doe</p>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+
+                    
+                    <!-- TABLEAU DES SIGNATURES EN BAS DE CHAQUE PAGE -->
+                    <div style="padding-top: 20px; border-top: 2px solid #000; page-break-inside: avoid;">
+                        <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; margin-top: 15px; font-size: 0.9em;">
+                            <thead>
+                                <tr>
+                                    <th style="border: 1px solid #000; padding: 10px; text-align: center; background-color: #e9ecef; font-weight: bold; width: 25%;">
+                                        Magasin
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 10px; text-align: center; background-color: #e9ecef; font-weight: bold; width: 25%;">
+                                        Gardien
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 10px; text-align: center; background-color: #e9ecef; font-weight: bold; width: 25%;">
+                                        Transporteur
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 10px; text-align: center; background-color: #e9ecef; font-weight: bold; width: 25%;">
+                                        Bénéficiaire
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="height: 80px;">
+                                    <td style="border: 1px solid #000; padding: 40px 10px 10px 10px; text-align: center; vertical-align: bottom;">
+                                        <br/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 40px 10px 10px 10px; text-align: center; vertical-align: bottom;">
+                                        <br/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 40px 10px 10px 10px; text-align: center; vertical-align: bottom;">
+                                        <br/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 40px 10px 10px 10px; text-align: center; vertical-align: bottom;">
+                                        <br/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-if="total_pages &gt; 1">
+                            <div style="text-align: center; margin-top: 10px; font-size: 0.8em; color: #666;">
+                                Page <t t-out="current_page + 1"/> sur <t t-out="total_pages"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                
+                <!-- Saut de page entre les pages (sauf pour la dernière) -->
+                <t t-if="current_page != total_pages - 1">
+                    <div style="page-break-after: always;"/>
+                </t>
+            </t>
+        </t>
+    </t>
+</t>

@@ -1,0 +1,42 @@
+<data>
+  <data>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']//span[@t-field='o.company_id.vat']" position="replace" meta-t-field="o.company_id.vat"/>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/div/div/div/div[5]/strong" position="after">
+      <span data-oe-demo="ID de la société" t-field="o.company_id.company_registry"/>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/table" position="inside" meta-style="width:100%; border:1px solid black; font-size:12px; margin-bottom:10px; table-layout:fixed;">
+      <tbody/>
+    </xpath>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/table/tbody" position="inside" meta-o-diff-new-id="2">
+      <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/table/tr" position="move" meta-style="background:#eee;"/>
+      <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/table/tr" position="move"/>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/table[2]" position="attributes" meta-style="width:100%; border-collapse:collapse; font-size:12px; border:none !important; border-top:none !important; border-bottom:none !important;">
+      <attribute name="style">width: 100%; border-collapse: collapse; font-size: 12px; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: initial !important;</attribute>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/table[2]/tbody/t/t[2]/tr/td" position="attributes" meta-colspan="5" meta-style="padding:6px; font-style:italic; color:black; padding-left:20px;">
+      <attribute name="style">padding: 6px 6px 6px 20px; font-style: italic; color: black;</attribute>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/div[2]/div/table" position="attributes" meta-style="width:100%; border-collapse:collapse;font-size:12px;">
+      <attribute name="style">width: 100%; border-collapse: collapse; font-size: 12px;</attribute>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div/div[3]" position="inside" meta-style="clear:both;">
+      <br/>
+    </xpath>
+  </data>
+  <data>
+    <xpath expr="/t[@t-name='studio_report_document']//t[@t-call='web.external_layout']/div[3]" position="inside" meta-style="clear:both;">
+      <br/>
+    </xpath>
+  </data>
+</data>
